@@ -39,23 +39,20 @@
     on-click="btnClickHandler"
     on-mouseenter="btnEnterHandler"
     on-mouseleave="btnLeaveHandler"
-    
-    
-    
   >Button</button>
 </template>
 
 <script>
-const __θac0Registry={"default":"bg-gray","active":"bg-blue","hover":"bg-red"};
+  import { rc } from './atomic-class.js';
   import { stateHandler } from "./atomic-class.js";
 
   export default {
-
-        __ac0Trigger({ detail }) {
-          const { states } = detail;
-          this.data.set('__θac0', states.map(i => __θac0Registry[i]).join(' '));
-        },
-          btnClickHandler: stateHandler("active"),
+    __ac0Trigger: function (ev) {
+      rc({ "default": ["bg-gray"], "active": ["bg-blue"], "hover": ["bg-red"] }, function (vm, s) {
+        vm.data.set('__θac0', s);
+      })(this, ev);
+    },
+    btnClickHandler: stateHandler("active"),
     btnEnterHandler: stateHandler("hover"),
     btnLeaveHandler: stateHandler("default"),
 
