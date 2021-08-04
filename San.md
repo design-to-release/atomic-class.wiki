@@ -43,15 +43,18 @@
 </template>
 
 <script>
-  import { rc } from './atomic-class.js';
+  import { ac as __θac } from './atomic-class.js';
+
+  const __ac0Trigger = function (ev) {
+    __θac({ "default": ["bg-gray"], "active": ["bg-blue"], "hover": ["bg-red"] }, function (vm, s) {
+      vm.data.set('__θac0', s);
+    })(this, ev);
+  };
+
   import { stateHandler } from "./atomic-class.js";
 
   export default {
-    __ac0Trigger: function (ev) {
-      rc({ "default": ["bg-gray"], "active": ["bg-blue"], "hover": ["bg-red"] }, function (vm, s) {
-        vm.data.set('__θac0', s);
-      })(this, ev);
-    },
+    __ac0Trigger,
     btnClickHandler: stateHandler("active"),
     btnEnterHandler: stateHandler("hover"),
     btnLeaveHandler: stateHandler("default"),
